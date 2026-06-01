@@ -59,5 +59,13 @@ class Model
             action:"SELECT"
         );
     }
+
+    public static function update()
+    {
+        return new Builder(
+            tableName:self::getTable(),
+            action:"UPDATE",
+        );
+    } 
  
 }

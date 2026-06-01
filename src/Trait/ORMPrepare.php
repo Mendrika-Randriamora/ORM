@@ -23,6 +23,17 @@ trait ORMPrepare
         return null;
     }
 
+    public function prepareData(array $data) 
+    {
+        $set = [];
+        foreach ($data as $col => $value) {
+            $set[] = "$col = '$value'";
+        }
+        $set_clause = implode(", ", $set);
+
+        return $set_clause;
+    }
+
     public function prepareCols(string|array $cols = "*")
     {
         if(is_array($cols)) {
@@ -32,9 +43,20 @@ trait ORMPrepare
         return $cols;
     }
 
-    public function prepareBaseRequest(string $action, string|array $cols = "*", string $tableName)
+    public function prepareBaseRequest(string $action, string|array $cols = "*", string $tableName, array $data = [])
     {
-        $res = $action . " " . $this->prepareCols($cols) . " FROM " . $tableName;
+        $res = "";
+
+        switch ($action) {
+            case 'SELECT':
+                $res .= $action . " " . $this->prepareCols($cols) . " FROM " . $tableName;
+                break;
+            
+            case 'UPDATE':
+                $res .= $action . " " . $tableName . " SET " . $this->prepareData($data);
+                break;
+        }
+        
         return $res;
     }
 

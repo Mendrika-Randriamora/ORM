@@ -20,6 +20,21 @@ use Mendrika\MyOrm\Models\User;
 //             ->where("age", ">", "18")
 //             ->get(["name", "age"]);
 
-$build = User::all()->get();
+// $build = User::all()->get();
 
-print_r($build); 
+/**
+ * 
+ * User::update()
+ *          ->where($conditions)
+ *          ->set($newData)
+ *          ->commit()
+ */
+
+User::update()
+        ->where("name", "=", "moi")
+        ->set([
+            "name" => "mendrika",
+            "age" => 19
+        ]);
+
+// print_r($build); 

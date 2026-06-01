@@ -13,6 +13,7 @@ class Builder
     public string $action;
     public ?string $cols;
     public ?array $conditions;
+    public ?array $data;
     public ?array $options;
 
 
@@ -21,6 +22,7 @@ class Builder
         string $action = "SELECT",
         string|array $cols = "*",
         ?array $conditions = null,
+        ?array $data = null,
         ?array $options = null,
 
     )
@@ -29,6 +31,7 @@ class Builder
         $this->action = $action;
         $this->cols = $cols;
         $this->conditions = $conditions;
+        $this->data = $data;
         $this->options = $options;
     }
 
@@ -36,6 +39,18 @@ class Builder
     {   
         $request = $this->request(
             $this->prepareBaseRequest($this->action, $cols, $this->tableName),
+            $this->prepareCondition($this->conditions),
+        );
+
+        print_r($request);
+
+        return $this->launch($request);
+    }
+
+    public function set(array $data) 
+    {
+        $request = $this->request(
+            $this->prepareBaseRequest($this->action, "", $this->tableName, $data),
             $this->prepareCondition($this->conditions),
         );
 
