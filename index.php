@@ -15,8 +15,8 @@ use Mendrika\MyOrm\Models\User;
 
 // $build->where("name", "=", "mendrika");
 
-// $build = User::where("age", ">=", "18")
-//             ->get(["name", "age"]);
+$build = User::where("age", ">=", "18")
+            ->get();
 
 
 // User::update()
@@ -32,12 +32,15 @@ use Mendrika\MyOrm\Models\User;
 //     "name" => "Moi",
 // ])->where("name", "=", "mendrika")->set();
 
-User::new([
-    "name" => "wani",
-    "age" => 16,
-    "weight" => 55
-]);
+// User::new([
+//     "name" => "wani",
+//     "age" => 16,
+//     "weight" => 55
+// ]);
 
+// User::delete(2);
+User::where("name", "=", "wani")
+    ->delete();
 
 echo "---------------reponse------------\n";
-// print_r($build); 
+print_r($build); 

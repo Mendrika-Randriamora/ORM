@@ -45,7 +45,6 @@ class Model
     {
         return new Builder(
             tableName:self::getTable(),
-            action:"SELECT",
             conditions:[
                 [$col, $operator, $value]
             ]

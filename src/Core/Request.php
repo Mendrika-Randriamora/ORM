@@ -90,6 +90,10 @@ class Request
             case 'INSERT':
                 $res .= $action . " INTO " . $builder->tableName . "(" . $this->formatColumn($builder) . ") VALUES (". $this->formatData($builder, true) . ")";
                 break;
+
+            case 'DELETE':
+                $res .= $action . " FROM " . $builder->tableName;
+                break;
         }
         
         return $res;   

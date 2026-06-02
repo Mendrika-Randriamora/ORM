@@ -37,6 +37,7 @@ class Builder
 
     public function get(string|array $cols = "*")
     {   
+        $this->action = "SELECT";
         $this->cols = $cols;
         $req = new Request();
 
@@ -58,6 +59,15 @@ class Builder
     {
         $req = new Request();
 
+        return $this->launch($req->build($this));
+    }
+
+    public function delete()
+    {
+        $this->action = "DELETE";
+        $req = new Request();
+
+        print_r($req->build($this));
         return $this->launch($req->build($this));
     }
 
