@@ -54,6 +54,13 @@ class Builder
         return $this->launch($req->build($this));
     }
 
+    public function new()
+    {
+        $req = new Request();
+
+        return $this->launch($req->build($this));
+    }
+
     public function where(string $col, string $operator, string|int $value): static
     {
         $this->conditions[] = [

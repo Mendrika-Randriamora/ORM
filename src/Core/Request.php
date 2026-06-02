@@ -54,14 +54,18 @@ class Request
         }
     } 
 
-    public function formatData(Builder $builder)
+    public function formatData(Builder $builder, bool $noName = false)
     {
         $set = [];
         $data = $builder->data;
     
         foreach ($data as $col => $value) {
             $param_col = $col . "_data";
-            $set[] = "$col = :$param_col";
+            if($noName)
+                $set[] = ":$param_col";
+            else
+                $set[] = "$col = :$param_col";
+                
             $this->params[$param_col] = $value;
         }
         $set_clause = implode(", ", $set);
@@ -81,6 +85,10 @@ class Request
             
             case 'UPDATE':
                 $res .= $action . " " . $builder->tableName . " SET " . $this->formatData($builder);
+                break;
+
+            case 'INSERT':
+                $res .= $action . " INTO " . $builder->tableName . "(" . $this->formatColumn($builder) . ") VALUES (". $this->formatData($builder, true) . ")";
                 break;
         }
         

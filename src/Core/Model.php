@@ -70,5 +70,18 @@ class Model
 
         return $builder;
     } 
+
+    public static function new(array $data) 
+    {
+        $builder = new Builder(
+            tableName:self::getTable(),
+            cols:self::getFillable(),
+            action:"INSERT"
+        );
+
+        $builder->data = $data;
+
+        return $builder->new();
+    }
  
 }

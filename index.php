@@ -26,11 +26,18 @@ use Mendrika\MyOrm\Models\User;
 //         "age" => 19
 //     ]);
 
-$build = User::all();
+// $build = User::all();
 
-User::update([
-    "name" => "Moi",
-])->where("name", "=", "mendrika")->set();
+// User::update([
+//     "name" => "Moi",
+// ])->where("name", "=", "mendrika")->set();
+
+User::new([
+    "name" => "wani",
+    "age" => 16,
+    "weight" => 55
+]);
+
 
 echo "---------------reponse------------\n";
-print_r($build); 
+// print_r($build); 
