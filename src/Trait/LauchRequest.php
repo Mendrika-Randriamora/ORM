@@ -12,9 +12,12 @@ trait LauchRequest
     }
 
 
-    public function launch(string $request) 
+    public function launch(array $request) 
     {
-        $stmt =  $this->pdo()->query($request);
+        $req = $request[0];
+        $params = $request[1];
+        $stmt = self::pdo()->prepare($req);
+        $stmt->execute($params);
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
     }
 }

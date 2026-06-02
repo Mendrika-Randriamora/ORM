@@ -11,7 +11,7 @@ class Builder
 
     public string $tableName;
     public string $action;
-    public ?string $cols;
+    public string|array $cols;
     public ?array $conditions;
     public ?array $data;
     public ?array $options;
@@ -37,26 +37,21 @@ class Builder
 
     public function get(string|array $cols = "*")
     {   
-        $request = $this->request(
-            $this->prepareBaseRequest($this->action, $cols, $this->tableName),
-            $this->prepareCondition($this->conditions),
-        );
+        $this->cols = $cols;
+        $req = new Request();
 
-        print_r($request);
+        print_r($req->build($this));
 
-        return $this->launch($request);
+        return $this->launch($req->build($this));
     }
 
-    public function set(array $data) 
+    public function set(?array $data = null) 
     {
-        $request = $this->request(
-            $this->prepareBaseRequest($this->action, "", $this->tableName, $data),
-            $this->prepareCondition($this->conditions),
-        );
+        if($data) $this->data = $data;
+        $req = new Request();
 
-        print_r($request);
-
-        return $this->launch($request);
+        print_r($req->build($this));
+        return $this->launch($req->build($this));
     }
 
     public function where(string $col, string $operator, string|int $value): static

@@ -60,6 +60,11 @@ trait ORMPrepare
         return $res;
     }
 
+    /**
+     * class Request 
+     *  $request 
+     *  $params[]
+     */
     public function request(string $base, ?string $conditions, string $options = "")
     {
         $res = $base;

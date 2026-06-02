@@ -2,7 +2,6 @@
 
 require_once "./vendor/autoload.php";
 
-use Mendrika\MyOrm\Core\Builder;
 use Mendrika\MyOrm\Models\User;
 
 /**
@@ -16,25 +15,22 @@ use Mendrika\MyOrm\Models\User;
 
 // $build->where("name", "=", "mendrika");
 
-// $build = User::where("name", "=", "mendrika")
-//             ->where("age", ">", "18")
+// $build = User::where("age", ">=", "18")
 //             ->get(["name", "age"]);
 
-// $build = User::all()->get();
 
-/**
- * 
- * User::update()
- *          ->where($conditions)
- *          ->set($newData)
- *          ->commit()
- */
+// User::update()
+//     ->where("name", "=", "moi")
+//     ->set([
+//         "name" => "mendrika",
+//         "age" => 19
+//     ]);
 
-User::update()
-        ->where("name", "=", "moi")
-        ->set([
-            "name" => "mendrika",
-            "age" => 19
-        ]);
+$build = User::all();
 
-// print_r($build); 
+User::update([
+    "name" => "Moi",
+])->where("name", "=", "mendrika")->set();
+
+echo "---------------reponse------------\n";
+print_r($build); 

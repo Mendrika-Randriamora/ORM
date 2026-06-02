@@ -57,15 +57,18 @@ class Model
         return new Builder(
             tableName:self::getTable(),
             action:"SELECT"
-        );
+        )->get();
     }
 
-    public static function update()
+    public static function update(?array $data = null)
     {
-        return new Builder(
+        $builder = new Builder(
             tableName:self::getTable(),
             action:"UPDATE",
         );
+        if($data) $builder->data = $data;
+
+        return $builder;
     } 
  
 }
