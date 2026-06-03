@@ -54,6 +54,18 @@ class Request
         }
     } 
 
+    public function formatOptions(Builder $builder) 
+    {
+        $opts = "";
+        echo "ok opts \n";
+
+        if ($builder->options)
+            foreach ($builder->options as $key => $value) {
+                $opts .= " ". $value;
+            }
+        return $opts;
+    }
+
     public function formatData(Builder $builder, bool $noName = false)
     {
         $set = [];
@@ -103,8 +115,13 @@ class Request
     {
         $base = $this->formatBaseRequest($builder);
         $conditions = $this->formatCondition($builder);
+        $opts = $this->formatOptions($builder);
+
         if ($builder->conditions)
             $base .= " " . $conditions;
+
+        if ($builder->options)
+            $base .= " " . $opts;
 
         return [$base, $this->params];
     }

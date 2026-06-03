@@ -16,6 +16,8 @@ use Mendrika\MyOrm\Models\User;
 // $build->where("name", "=", "mendrika");
 
 $build = User::where("age", ">=", "18")
+            ->orderBy("age", "ASC")
+            ->limit(2)
             ->get();
 
 
@@ -39,8 +41,8 @@ $build = User::where("age", ">=", "18")
 // ]);
 
 // User::delete(2);
-User::where("name", "=", "wani")
-    ->delete();
+// User::where("name", "=", "wani")
+//     ->delete();
 
 echo "---------------reponse------------\n";
 print_r($build); 

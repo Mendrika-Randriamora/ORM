@@ -42,6 +42,7 @@ class Builder
         $req = new Request();
 
         print_r($req->build($this));
+        print_r($this);
 
         return $this->launch($req->build($this));
     }
@@ -80,4 +81,18 @@ class Builder
         return $this;
     }
 
+
+    public function limit(int|string $limit)
+    {
+        $this->options[] = "LIMIT $limit";
+
+        return $this;
+    }
+
+    public function orderBy(string $col, string $sense = "ASC")
+    {
+        $this->options[] = "ORDER BY $col $sense";
+
+        return $this;
+    }
 }
