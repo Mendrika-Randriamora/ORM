@@ -239,6 +239,155 @@ User::where("name", "=", "Alice")
     ->delete();
 ```
 
+## Quick Reference
+
+### Operators Reference
+
+| Operator | Example |
+|----------|---------|
+| `=` | `where("age", "=", 18)` |
+| `!=` | `where("age", "!=", 18)` |
+| `>` | `where("age", ">", 18)` |
+| `<` | `where("age", "<", 65)` |
+| `>=` | `where("age", ">=", 18)` |
+| `<=` | `where("age", "<=", 65)` |
+| `LIKE` | `where("name", "LIKE", "Jo%")` |
+
+### Common Patterns
+
+```php
+// Check if record exists
+$user = User::where("email", "=", "test@example.com")->get();
+if (!empty($user)) {
+    echo "User exists!";
+}
+
+// Get first record
+$users = User::where("name", "=", "John")->get();
+$first = $users[0] ?? null;
+
+// Count records
+$all = User::all();
+$total = count($all);
+
+// Get latest records
+$latest = User::all()->orderBy("id", "DESC")->limit(10)->get();
+```
+
+## Architecture Overview
+
+MyORM follows a clean architecture pattern with clear separation of concerns:
+
+```
+Models Layer (User, Product, etc.)
+        ↓
+Builder (Query Builder - Fluent interface)
+        ↓
+Request (Translates Builder to SQL)
+        ↓
+Database (PDO Connection Manager)
+        ↓
+Database Server (SQLite/MySQL/PostgreSQL)
+```
+
+### Layer Responsibilities
+
+- **Model Layer:** Define table structure and provide static query entry points
+- **Builder Layer:** Build SQL queries using fluent interface
+- **Request Layer:** Convert Builder objects into SQL queries
+- **Database Layer:** Manage database connection using PDO
+- **Trait Layer:** Prepare SQL components and execute queries
+
+## Troubleshooting
+
+### Connection Issues
+
+**"Class not found" Error:**
+- Ensure autoloader is included: `require_once "./vendor/autoload.php";`
+- Verify namespace matches directory structure
+- Check model file is in correct directory
+
+**PDO Connection Error:**
+- Verify DSN in [src/Core/Database.php](src/Core/Database.php)
+- Check database credentials are correct
+- Ensure database file/server is accessible
+- For MySQL: verify server is running
+
+### Query Issues
+
+**"Table not found" Error:**
+- Verify table name in Model class matches actual database table
+- Ensure table exists in database
+- Check spelling of table name
+
+**No Results Returned:**
+- Verify data exists: `$all = User::all();`
+- Check condition syntax and operators
+- Verify column names match database schema
+
+### Common Issues
+
+**Issue:** Class not found
+- **Solution:** Include autoloader and verify namespace
+
+**Issue:** Database connection fails
+- **Solution:** Check DSN and credentials in Database.php
+
+**Issue:** Query returns empty array
+- **Solution:** Verify data exists and condition syntax is correct
+
+## Configuration
+
+### Supported Databases
+
+Edit [src/Core/Database.php](src/Core/Database.php):
+
+**SQLite (Default):**
+```php
+private static string $dsn = "sqlite:db.sqlite";
+```
+
+**MySQL:**
+```php
+private static string $dsn = "mysql:host=localhost;dbname=mydb";
+private static string $username = "root";
+private static string $password = "";
+```
+
+**PostgreSQL:**
+```php
+private static string $dsn = "pgsql:host=localhost;dbname=mydb";
+private static string $username = "postgres";
+private static string $password = "";
+```
+
+## Development
+
+### Code Style Guidelines
+
+- **Classes:** PascalCase (`UserModel`, `QueryBuilder`)
+- **Methods:** camelCase (`getUserName`, `executeQuery`)
+- **Variables:** snake_case (`$user_name`, `$total_records`)
+- **Indentation:** 4 spaces
+- **Type Hints:** Use return type declarations
+
+### Testing Your Installation
+
+Create a test file:
+
+```php
+<?php
+require_once "./vendor/autoload.php";
+
+use Mendrika\MyOrm\Models\User;
+
+// Try to fetch all users
+$users = User::all();
+echo "Installation successful!\n";
+```
+
+Run: `php test.php`
+
 ## Security Considerations
 
 This ORM uses prepared statements to prevent SQL injection. However, ensure:
@@ -251,6 +400,12 @@ This ORM uses prepared statements to prevent SQL injection. However, ensure:
 ## Contributing
 
 Contributions are welcome! Please feel free to submit pull requests or report issues.
+
+Guidelines:
+- Follow PSR-4 autoloading and PSR-12 code standards
+- Add tests for new features
+- Update documentation as needed
+- Use clear, descriptive commit messages
 
 ## License
 
@@ -267,4 +422,4 @@ For questions, issues, or suggestions, please contact the author or open an issu
 
 ---
 
-**Last Updated:** June 3, 2026
+**Last Updated:** June 5, 2026
