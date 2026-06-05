@@ -51,12 +51,12 @@ class Model
         );
     }
 
-    public static function all()
+    public static function all(string|array $cols = "*")
     {
         return new Builder(
             tableName:self::getTable(),
             action:"SELECT"
-        )->get();
+        )->get($cols);
     }
 
     public static function update(?array $data = null)
