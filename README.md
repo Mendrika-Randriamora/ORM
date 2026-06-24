@@ -94,6 +94,13 @@ $users = User::where("age", ">=", "18")
             ->get();
 ```
 
+### Count 
+
+```php
+$count = User::where("age", ">=", "18")
+            ->count();
+```
+
 #### Select with Ordering and Limit
 
 ```php
@@ -162,6 +169,7 @@ User::where("name", "=", "John Doe")
 | `delete()` | Execute DELETE query | `array` |
 | `limit($limit)` | Add LIMIT clause | `Builder` |
 | `orderBy($col, $sense)` | Add ORDER BY clause | `Builder` |
+| `count()` | Count model | `array` |
 
 #### Properties
 
