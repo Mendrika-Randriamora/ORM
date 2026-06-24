@@ -94,6 +94,10 @@ class Request
             case 'SELECT':
                 $res .= $action . " " . $this->formatColumn($builder) . " FROM " . $builder->tableName;
                 break;
+
+            case 'COUNT':
+                $res .= "SELECT count(*) AS " . $builder->tableName . " FROM " . $builder->tableName;
+                break;
             
             case 'UPDATE':
                 $res .= $action . " " . $builder->tableName . " SET " . $this->formatData($builder);

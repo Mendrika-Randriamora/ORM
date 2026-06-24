@@ -47,6 +47,18 @@ class Builder
         return $this->launch($req->build($this));
     }
 
+    public function count() 
+    {
+        $this->action = "COUNT";
+        $req = new Request();
+
+        print_r($req->build($this));
+
+        // I don't have any solution
+        // return array_values($this->launch($req->build($this))[0])[0];        
+        return $this->launch($req->build($this))[0][$this->tableName];
+    }
+
     public function set(?array $data = null) 
     {
         if($data) $this->data = $data;
